@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+.pytest_cache/
+
+# Virtualenv
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project — generated outputs
+tiles/
+*.db
+*.tif
+*.tiff
+detections*.json
+pipeline_*
+runs/
+*.aux.xml
+
+# Model weights (download on first run)
+*.pt
+
+# Claude agent config
+.claude/
+
+# Jupyter
+.ipynb_checkpoints/

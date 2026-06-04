@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SenseMark - 遥感影像切片与标注系统</title>
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <h1 class="logo">SenseMark</h1>
+  <p class="subtitle">遥感影像智能标注平台</p>
+  <nav>
+    <a href="#" class="nav-item active" data-page="dashboard">项目列表</a>
+    <a href="#" class="nav-item" data-page="new-project">新建项目</a>
+    <a href="#" class="nav-item" data-page="help">使用帮助</a>
+  </nav>
+  <div class="sidebar-footer">
+    <span class="status-dot"></span> API 已连接
+  </div>
+</aside>
+
+<main class="main">
+
+  <!-- ====== Dashboard ====== -->
+  <section id="page-dashboard" class="page active">
+    <div class="page-header">
+      <h2>项目列表</h2>
+      <button class="btn btn-primary" id="btn-refresh">刷新</button>
+    </div>
+    <div id="project-list" class="card-grid">
+      <div class="empty-state">暂无项目，点击左侧「新建项目」开始</div>
+    </div>
+  </section>
+
+  <!-- ====== New Project ====== -->
+  <section id="page-new-project" class="page">
+    <div class="page-header"><h2>新建项目</h2></div>
+    <form id="form-project" class="card">
+      <div class="form-group">
+        <label>项目名称</label>
+        <input type="text" id="proj-name" required placeholder="例如：杭州城区建筑物检测">
+      </div>
+      <div class="form-group">
+        <label>项目描述</label>
+        <textarea id="proj-desc" rows="3" placeholder="描述这个项目的目标和数据来源"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">创建项目</button>
+    </form>
+  </section>
+
+  <!-- ====== Help ====== -->
+  <section id="page-help" class="page">
+    <div class="page-header"><h2>使用帮助</h2></div>
+    <div class="card">
+      <h3>工作流程</h3>
+      <ol>
+        <li><strong>新建项目</strong> — 创建一个工程</li>
+        <li><strong>进入项目</strong> — 点击项目卡片，填写 TIF 影像路径和参数</li>
+        <li><strong>点击执行</strong> — 系统自动完成切片 + AI 标注 + VOC/COCO 导出</li>
+        <li><strong>查看结果</strong> — 页面展示检测统计和输出文件路径</li>
+      </ol>
+      <h3>命令行</h3>
+      <pre><code>python -m sensemark.main pipeline 影像.tif -o tiles/
+python -m sensemark.main serve
+python -m sensemark.main slice 影像.tif -o tiles/ -s 512</code></pre>
+      <h3>推荐数据源</h3>
+      <ul>
+        <li><a href="https://openaerialmap.org/" target="_blank">OpenAerialMap</a> — 免费高分航拍</li>
+        <li><a href="https://earthexplorer.usgs.gov/" target="_blank">USGS EarthExplorer</a> — NAIP 1m</li>
+        <li>学校测绘实验室无人机航拍数据</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
